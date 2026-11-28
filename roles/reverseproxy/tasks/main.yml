@@ -49,6 +49,16 @@
     mode: '0644'
   become: true
   notify: Restart Nginx
+- name: "Per-vhost Log Format"
+  ansible.builtin.template:
+    src: log-format.conf.j2
+    dest: /etc/nginx/conf.d/log-format.conf
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  when: reverseproxy_vhost_logging
+  notify: Restart Nginx
 - name: "Configure Nginx Caching for Auth"
   ansible.builtin.lineinfile:
     path: /etc/nginx/nginx.conf

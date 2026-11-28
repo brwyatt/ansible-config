@@ -3,6 +3,11 @@ server {
 
   listen 80;
 
+{% if reverseproxy_vhost_logging %}
+  access_log /var/log/nginx/{{ item.server_names[0] }}.access.log vhost;
+  error_log /var/log/nginx/{{ item.server_names[0] }}.error.log;
+{% endif %}
+
   return 301 https://$host$request_uri;
 }
 
@@ -10,6 +15,11 @@ server {
   server_name {{ " ".join(item.server_names) }};
 
   listen 443 ssl http2;
+
+{% if reverseproxy_vhost_logging %}
+  access_log /var/log/nginx/{{ item.server_names[0] }}.access.log vhost;
+  error_log /var/log/nginx/{{ item.server_names[0] }}.error.log;
+{% endif %}
 
   ssl_certificate /etc/letsencrypt/live/{{ item.server_names[0] }}/fullchain.pem;
   ssl_certificate_key /etc/letsencrypt/live/{{ item.server_names[0] }}/privkey.pem;
