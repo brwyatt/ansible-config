@@ -50,8 +50,8 @@
   become: true
   notify: Restart Nginx
 - name: "Per-vhost Log Format"
-  ansible.builtin.template:
-    src: log-format.conf.j2
+  ansible.builtin.copy:
+    src: log-format.conf
     dest: /etc/nginx/conf.d/log-format.conf
     owner: root
     group: root

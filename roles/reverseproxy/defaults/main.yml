@@ -9,4 +9,3 @@ reverseproxy_nginx_after:
   - network-online.target
 reverseproxy_nginx_start_delay: 5
 reverseproxy_vhost_logging: true
-reverseproxy_log_mask_webhook_ids: true
