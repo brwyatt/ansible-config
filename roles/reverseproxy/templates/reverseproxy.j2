@@ -132,8 +132,6 @@ server {
   location / {
 {% if item.allow_only|default(false) %}
     return 444;
-  }
-}
 {% else %}
 {% if item.sso_enabled|default(false) %}
     auth_request /authelia;
@@ -150,6 +148,6 @@ server {
 
 {% endif %}
     try_files /dev/null/nonexistent @backend;
+{% endif %}
   }
 }
-{% endif %}
