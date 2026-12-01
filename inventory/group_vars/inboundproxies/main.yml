@@ -17,6 +17,18 @@ reverseproxy_sites:
       - homeassistant.home.brwyatt.net
       - homeassistant.iot.home.brwyatt.net
     destination: "https://homeassistant.iot.home.brwyatt.net:443"
+    # Internal clients use homeassistant.iot.home.brwyatt.net directly. Only
+    # allow what is actually called from outside; everything else gets 444.
+    allow_only: true
+    external_allow:
+      - match: '~ ^/api/webhook/[a-f0-9]+$'
+        methods: [POST, PUT]
+      - match: '= /api/google_assistant'
+        methods: [POST]
+      - match: '= /auth/token'
+        methods: [POST]
+      - match: '= /local/ping'  # Uptime Kuma
+        methods: [GET]
   - server_names:
       - jellyfin.home.brwyatt.net
       - jellyfin.server.home.brwyatt.net

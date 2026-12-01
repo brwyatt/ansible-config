@@ -3,6 +3,11 @@
   ansible.builtin.systemd:
     daemon_reload: true
   become: true
+- name: Validate Nginx config
+  ansible.builtin.command: nginx -t
+  changed_when: false
+  become: true
+  listen: Restart Nginx
 - name: Restart Nginx
   ansible.builtin.service:
     name: nginx

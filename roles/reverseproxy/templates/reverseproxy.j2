@@ -115,7 +115,24 @@ server {
   }
 {% endfor %}
 
+{% for allow in item.external_allow | default([]) %}
+  location {{ allow.match }} {
+{% if allow.methods is defined %}
+    limit_except {{ " ".join(allow.methods) }} {
+      deny all;
+    }
+{% endif %}
+{% if item.sso_enabled|default(false) %}
+    auth_request off;
+{% endif %}
+    try_files /dev/null/nonexistent @backend;
+  }
+
+{% endfor %}
   location / {
+{% if item.allow_only|default(false) %}
+    return 444;
+{% else %}
 {% if item.sso_enabled|default(false) %}
     auth_request /authelia;
 {%   if item.sso_optional|default(false) %}
@@ -131,5 +148,6 @@ server {
 
 {% endif %}
     try_files /dev/null/nonexistent @backend;
+{% endif %}
   }
 }
