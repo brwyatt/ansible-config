@@ -23,8 +23,8 @@
   become: true
   notify: Restart Nginx
 - name: "SSL Config"
-  ansible.builtin.copy:
-    src: ssl.conf
+  ansible.builtin.template:
+    src: ssl.conf.j2
     dest: /etc/nginx/snippets/ssl.conf
     owner: root
     group: root
