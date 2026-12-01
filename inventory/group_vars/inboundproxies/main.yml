@@ -12,16 +12,10 @@ keepalived_instances:
     check_scripts:
       - nginx
 reverseproxy_include_default: true
-# Broadened for older clients (e.g. TVs) connecting to Jellyfin over TLS 1.2
-reverseproxy_ssl_ciphers:
-  - ECDHE-ECDSA-AES256-GCM-SHA384
-  - ECDHE-RSA-AES256-GCM-SHA384
-  - ECDHE-RSA-AES256-GCM-SHA512
-  - ECDHE-ECDSA-AES128-GCM-SHA256
-  - ECDHE-RSA-AES128-GCM-SHA256
-  - DHE-RSA-AES256-GCM-SHA384
-  - DHE-RSA-AES256-GCM-SHA512
-  - ECDHE-RSA-AES256-SHA384
+# Older clients (e.g. TVs on Jellyfin) still need TLS 1.2
+reverseproxy_ssl_protocols:
+  - TLSv1.3
+  - TLSv1.2
 reverseproxy_sites:
   - server_names:
       - homeassistant.home.brwyatt.net

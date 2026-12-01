@@ -9,9 +9,14 @@ reverseproxy_nginx_after:
   - network-online.target
 reverseproxy_nginx_start_delay: 5
 reverseproxy_vhost_logging: true
+# TLS 1.3 only by default. Add TLSv1.2 for clients that need it.
+reverseproxy_ssl_protocols:
+  - TLSv1.3
+# Only applies to TLS 1.2 (nginx ignores ssl_ciphers for TLS 1.3 suites).
 reverseproxy_ssl_ciphers:
-  - ECDHE-RSA-AES256-GCM-SHA512
-  - DHE-RSA-AES256-GCM-SHA512
+  - ECDHE-ECDSA-AES256-GCM-SHA384
   - ECDHE-RSA-AES256-GCM-SHA384
+  - ECDHE-ECDSA-AES128-GCM-SHA256
+  - ECDHE-RSA-AES128-GCM-SHA256
   - DHE-RSA-AES256-GCM-SHA384
   - ECDHE-RSA-AES256-SHA384
