@@ -12,6 +12,10 @@ keepalived_instances:
     check_scripts:
       - nginx
 reverseproxy_include_default: true
+# Older clients (e.g. TVs on Jellyfin) still need TLS 1.2
+reverseproxy_ssl_protocols:
+  - TLSv1.3
+  - TLSv1.2
 reverseproxy_sites:
   - server_names:
       - homeassistant.home.brwyatt.net
