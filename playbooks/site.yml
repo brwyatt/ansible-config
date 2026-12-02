@@ -13,6 +13,9 @@
   hosts: jellyfin
   become: true
   roles:
+    - role: aws_creds
+    - role: certbot
+    - role: reverseproxy
     - role: jellyfin
     - role: dffmpeg
 - name: Renderer
