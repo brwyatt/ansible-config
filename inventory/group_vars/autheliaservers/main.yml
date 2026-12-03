@@ -222,6 +222,10 @@ reverseproxy_trusted_proxies:
   # HAProxy hosts
   - "172.17.30.121"
   - "172.17.30.172"
+  # HAProxy VIP
+  - "172.17.30.210"
   # Inbound Proxy Hosts
   - "172.17.30.111"
   - "172.17.30.197"
+  # Inbound Proxy VIP
+  - "172.17.30.201"
