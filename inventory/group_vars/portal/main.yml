@@ -24,17 +24,7 @@ reverseproxy_nginx_after:
   - portal.service
 
 reverseproxy_recursive_proxies: true
-reverseproxy_trusted_proxies:
-  # Inbound Proxy Hosts
-  - "172.17.30.111"
-  - "172.17.30.197"
-  # Inbound Proxy VIP
-  - "172.17.30.201"
-  # Load Balancer Hosts
-  - "172.17.30.120"
-  - "172.17.30.124"
-  # Load Balancer VIP
-  - "172.17.30.212"
+reverseproxy_trusted_proxies: "{{ reverseproxy_inbound_proxies + ['172.17.30.120', '172.17.30.124', '172.17.30.212'] }}"
 
 portal_ui_title: "BRNET-Home"
 portal_ui_subtitle: "HomeLab Services Portal"
