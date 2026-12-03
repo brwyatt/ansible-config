@@ -34,8 +34,11 @@ bindfs_mounts:
 
 certbot_certs:
   - - jellyfin.home.brwyatt.net
-    - jellyfin.server.home.brwyatt.net
+    - "{{ inventory_hostname }}"
 
+reverseproxy_nginx_after:
+  - network-online.target
+  - jellyfin.service
 reverseproxy_sites:
   - server_names: "{{ certbot_certs[0] }}"
     destination: "http://127.0.0.1:8096"
