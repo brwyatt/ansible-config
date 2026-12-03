@@ -7,7 +7,7 @@ reverseproxy_nginx_after:
   - network-online.target
   - seerr.service
 reverseproxy_recursive_proxies: true
-reverseproxy_trusted_proxies: "{{ reverseproxy_inbound_proxies }}"
+reverseproxy_trusted_proxies: "{{ inbound_proxy_ips }}"
 proxy_healthcheck:
   path: /health
   checks:

@@ -23,25 +23,22 @@ reverseproxy_nginx_after:
   - network-online.target
   - portal.service
 
+lb_hosts:
+  # Hosts
+  - "172.17.30.120"
+  - "172.17.30.124"
+  # VIP
+  - "172.17.30.212"
 reverseproxy_recursive_proxies: true
-reverseproxy_trusted_proxies: "{{ reverseproxy_inbound_proxies + ['172.17.30.120', '172.17.30.124', '172.17.30.212'] }}"
+reverseproxy_trusted_proxies: "{{ inbound_proxy_ips + lb_hosts }}"
 
 portal_ui_title: "BRNET-Home"
 portal_ui_subtitle: "HomeLab Services Portal"
 portal_ui_footer_text: "HomeLab Portal"
-portal_network_trusted_proxies:
-  - "127.0.0.1/32"
-  - "::1/128"
-  # Inbound Proxy Hosts
-  - "172.17.30.197/32"
-  - "172.17.30.111/32"
-  # Inbound Proxy VIP
-  - "172.17.30.201/32"
-  # Load Balancer Hosts
-  - "172.17.30.120/32"
-  - "172.17.30.124/32"
-  # Load Balancer VIP
-  - "172.17.30.212/32"
+portal_network_trusted_proxies: "{{
+  ['127.0.0.1/32', '::1/128']
+  + (reverseproxy_trusted_proxies | product(['/32']) | map('join') | list)
+  }}"
 portal_network_classes:
   external:
     name: "External"

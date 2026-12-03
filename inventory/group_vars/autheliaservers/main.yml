@@ -217,5 +217,11 @@ authelia_access_control_rules:
 
 proxy_port: 9091
 
+lb_hosts:
+  # Hosts
+  - "172.17.30.121"
+  - "172.17.30.172"
+  # VIP
+  - "172.17.30.210"
 reverseproxy_recursive_proxies: true
-reverseproxy_trusted_proxies: "{{ reverseproxy_inbound_proxies + ['172.17.30.121', '172.17.30.172', '172.17.30.210'] }}"
+reverseproxy_trusted_proxies: "{{ inbound_proxy_ips + lb_hosts }}"
