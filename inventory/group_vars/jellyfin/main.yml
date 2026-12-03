@@ -41,12 +41,7 @@ reverseproxy_nginx_after:
   - network-online.target
   - jellyfin.service
 reverseproxy_recursive_proxies: true
-reverseproxy_trusted_proxies:
-  # Inbound Proxy Hosts
-  - "172.17.30.111"
-  - "172.17.30.197"
-  # Inbound Proxy VIP
-  - "172.17.30.201"
+reverseproxy_trusted_proxies: "{{ inbound_proxy_ips }}"
 proxy_server_directives:
   - "client_max_body_size 0;"
   - "proxy_max_temp_file_size 0;"

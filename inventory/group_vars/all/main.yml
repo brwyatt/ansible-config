@@ -56,3 +56,10 @@ ipareplica_setup_ca: true
 ipareplica_setup_dns: false
 ipareplica_setup_firewalld: false
 ipareplica_setup_kra: false
+
+inbound_proxy_ips:
+  # Hosts
+  - "172.17.30.111"
+  - "172.17.30.197"
+  # VIP
+  - "172.17.30.201"

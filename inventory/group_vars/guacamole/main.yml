@@ -36,8 +36,11 @@ reverseproxy_sites:
 # Nginx Configuration for trusted proxies
 # The IPs of guacamole-haproxy nodes go here
 reverseproxy_trusted_proxies:
+  # Hosts
   - "172.17.30.82"
   - "172.17.30.107"
+  # VIP
+  - "172.17.30.209"
 reverseproxy_nginx_after:
   - network-online.target
   - tomcat.service
