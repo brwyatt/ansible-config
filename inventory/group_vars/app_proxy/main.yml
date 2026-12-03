@@ -1,4 +1,6 @@
 ---
+reverseproxy_include_default: true
+
 certbot_certs:
   - ["{{ inventory_hostname }}"]
 
