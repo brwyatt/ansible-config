@@ -104,7 +104,7 @@
   ansible.builtin.find:
     paths: /etc/nginx/sites-enabled
     patterns: '*'
-    file_type: file
+    file_type: any
   register: nginx_current_site_files
 - name: Delete unmanaged Nginx site configuration files
   ansible.builtin.file:

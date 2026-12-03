@@ -178,6 +178,7 @@ app_proxy:
     openwebui:
     openterminal:
     portal:
+    jellyfin:
 ceph_clients:
   children:
     jellyfin:
