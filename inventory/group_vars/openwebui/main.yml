@@ -13,6 +13,9 @@ openwebui_oauth_auto_redirect: true
 openwebui_extra_env:
   MCP_INITIALIZE_TIMEOUT: "30"
 
+# Temporary until 1.114.x works -- or figure out what config needs to change to make it work
+litellm_version: "1.113.6"
+
 # LiteLLM Configuration
 litellm_aws_region: "us-west-2"
 
