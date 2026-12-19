@@ -1,0 +1,70 @@
+---
+- name: Check for ntp-status-page user
+  ansible.builtin.getent:
+    database: passwd
+    key: "{{ ntp_status_page_user }}"
+    fail_key: false
+- name: Create local ntp-status-page user
+  ansible.builtin.user:
+    name: "{{ ntp_status_page_user }}"
+    home: "{{ ntp_status_page_install_dir }}"
+    shell: /bin/false
+    system: true
+  when: ansible_facts.getent_passwd[ntp_status_page_user] is none
+- name: Install system package dependencies
+  ansible.builtin.package:
+    name:
+      - git
+      - python3
+      - python3-pip
+      - python3-venv
+    state: present
+- name: Create ntp-status-page directory
+  ansible.builtin.file:
+    path: "{{ ntp_status_page_install_dir }}"
+    state: directory
+    owner: "{{ ntp_status_page_user }}"
+    group: "{{ ntp_status_page_group }}"
+    mode: '0750'
+- name: Configure safe.directory for ntp-status-page repository
+  community.general.git_config:
+    name: safe.directory
+    scope: global
+    value: "{{ ntp_status_page_install_dir }}/src"
+    add_mode: add
+- name: Clone NTP-Status-Page repository
+  ansible.builtin.git:
+    repo: "{{ ntp_status_page_git_repo }}"
+    dest: "{{ ntp_status_page_install_dir }}/src"
+    version: "{{ ntp_status_page_version }}"
+    force: true
+  notify: Restart ntp-status-page
+- name: Install NTP-Status-Page into virtual environment
+  ansible.builtin.pip:
+    name: "{{ ntp_status_page_install_dir }}/src"
+    virtualenv: "{{ ntp_status_page_install_dir }}/venv"
+    virtualenv_command: "/usr/bin/python3 -m venv"
+    state: present
+    editable: false
+  notify: Restart ntp-status-page
+- name: Ensure ntp-status-page directory ownership
+  ansible.builtin.file:
+    path: "{{ ntp_status_page_install_dir }}"
+    owner: "{{ ntp_status_page_user }}"
+    group: "{{ ntp_status_page_group }}"
+    recurse: true
+- name: Create ntp-status-page systemd unit
+  ansible.builtin.template:
+    src: ntp-status-page.service.j2
+    dest: /etc/systemd/system/ntp-status-page.service
+    owner: root
+    group: root
+    mode: '0644'
+  notify:
+    - Reload systemd
+    - Restart ntp-status-page
+- name: Ensure ntp-status-page is started and enabled
+  ansible.builtin.service:
+    name: ntp-status-page
+    state: started
+    enabled: true

@@ -179,6 +179,7 @@ app_proxy:
     openterminal:
     portal:
     jellyfin:
+    ntpservers:
 ceph_clients:
   children:
     jellyfin:
