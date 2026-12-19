@@ -61,7 +61,7 @@ certbot_certs:
 
 proxy_port: 8080
 proxy_healthcheck:
-  path: /api/v1/status
+  path: /health
   checks:
     - type: port
       value: "{{ proxy_port }}"
