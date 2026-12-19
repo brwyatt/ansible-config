@@ -1,0 +1,22 @@
+[Unit]
+Description=NTP Status Page
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User={{ ntp_status_page_user }}
+Group={{ ntp_status_page_group }}
+WorkingDirectory={{ ntp_status_page_install_dir }}
+ExecStart={{ ntp_status_page_install_dir }}/venv/bin/uvicorn ntp_status_page.api.app:app --host {{ ntp_status_page_host }} --port {{ ntp_status_page_port }}
+Restart=always
+RestartSec=5s
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -52,3 +52,18 @@ keepalived_instances:
     check_scripts:
       - vip203_absent
       - chrony
+
+certbot_certs:
+  - - "{{ inventory_hostname }}"
+    - "0.ntp.home.brwyatt.net"
+    - "1.ntp.home.brwyatt.net"
+    - "ntp.home.brwyatt.net"
+
+proxy_port: 8080
+proxy_healthcheck:
+  path: /health
+  checks:
+    - type: port
+      value: "{{ proxy_port }}"
+    - type: service
+      value: ntp-status-page

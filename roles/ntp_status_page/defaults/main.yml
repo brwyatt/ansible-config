@@ -1,0 +1,8 @@
+---
+ntp_status_page_user: "ntp-status"
+ntp_status_page_group: "ntp-status"
+ntp_status_page_install_dir: "/opt/ntp-status-page"
+ntp_status_page_git_repo: "https://github.com/brwyatt/NTP-Status-Page.git"
+ntp_status_page_version: "main"
+ntp_status_page_host: "127.0.0.1"
+ntp_status_page_port: 8080

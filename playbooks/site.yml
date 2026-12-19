@@ -54,8 +54,10 @@
     - role: desktop
 - name: NTP Servers
   hosts: ntpservers
+  become: true
   roles:
     - role: keepalived
+    - role: ntp_status_page
 - name: OpenMediaVault
   hosts: openmediavault
   roles:
