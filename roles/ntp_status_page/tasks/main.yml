@@ -18,7 +18,7 @@
       - python3
       - python3-pip
       - python3-venv
-    state: present
+    state: latest
 - name: Create ntp-status-page directory
   ansible.builtin.file:
     path: "{{ ntp_status_page_install_dir }}"
@@ -38,14 +38,16 @@
     dest: "{{ ntp_status_page_install_dir }}/src"
     version: "{{ ntp_status_page_version }}"
     force: true
+  register: git_clone
   notify: Restart ntp-status-page
 - name: Install NTP-Status-Page into virtual environment
   ansible.builtin.pip:
     name: "{{ ntp_status_page_install_dir }}/src"
     virtualenv: "{{ ntp_status_page_install_dir }}/venv"
     virtualenv_command: "/usr/bin/python3 -m venv"
-    state: present
+    state: latest
     editable: false
+  when: git_clone.changed
   notify: Restart ntp-status-page
 - name: Ensure ntp-status-page directory ownership
   ansible.builtin.file:
