@@ -8,6 +8,7 @@ Type=simple
 User={{ ntp_status_page_user }}
 Group={{ ntp_status_page_group }}
 WorkingDirectory={{ ntp_status_page_install_dir }}
+EnvironmentFile=/etc/ntp-status-page.env
 ExecStart={{ ntp_status_page_install_dir }}/venv/bin/uvicorn ntp_status_page.api.app:app --host {{ ntp_status_page_host }} --port {{ ntp_status_page_port }}
 Restart=always
 RestartSec=5s

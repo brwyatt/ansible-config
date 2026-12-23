@@ -55,6 +55,15 @@
     owner: "{{ ntp_status_page_user }}"
     group: "{{ ntp_status_page_group }}"
     recurse: true
+- name: Create ntp-status-page env configuration
+  ansible.builtin.template:
+    src: ntp-status-page.env.j2
+    dest: /etc/ntp-status-page.env
+    owner: root
+    group: root
+    mode: '0644'
+  notify:
+    - Restart ntp-status-page
 - name: Create ntp-status-page systemd unit
   ansible.builtin.template:
     src: ntp-status-page.service.j2
