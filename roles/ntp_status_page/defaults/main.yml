@@ -6,3 +6,8 @@ ntp_status_page_git_repo: "https://github.com/brwyatt/NTP-Status-Page.git"
 ntp_status_page_version: "main"
 ntp_status_page_host: "127.0.0.1"
 ntp_status_page_port: 8080
+ntp_status_page_backend: "chrony"
+ntp_status_page_poll_interval: 10
+ntp_status_page_history_minutes: 60
+ntp_status_page_storage_type: "sqlite"
+ntp_status_page_storage_path: "/dev/shm/ntp_status_page.db"
