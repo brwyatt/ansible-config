@@ -11,3 +11,4 @@ ntp_status_page_poll_interval: 10
 ntp_status_page_history_minutes: 60
 ntp_status_page_storage_type: "sqlite"
 ntp_status_page_storage_path: "/dev/shm/ntp_status_page.db"
+ntp_status_page_cluster_nodes: []
