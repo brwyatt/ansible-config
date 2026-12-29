@@ -39,6 +39,7 @@
   ansible.builtin.pip:
     name: "{{ 'mcpo' if mcpo_version == 'latest' else 'mcpo==' + mcpo_version }}"
     state: latest
+    extra_args: "--upgrade --force-reinstall"
     virtualenv: "{{ mcpo_venv_dir }}"
     virtualenv_command: "/usr/bin/python3 -m venv"
   notify: Restart mcpo
@@ -46,6 +47,7 @@
   ansible.builtin.pip:
     name: "{{ item.package if item.version == 'latest' else item.package + '==' + item.version }}"
     state: latest
+    extra_args: "--upgrade --force-reinstall"
     virtualenv: "{{ item.venv }}"
     virtualenv_command: "/usr/bin/python3 -m venv"
   loop: "{{ mcpo_python_servers }}"
