@@ -130,6 +130,8 @@ mcpo_python_servers:
     version: "{{ mcpo_unifi_version }}"
     venv: "{{ mcpo_unifi_venv_dir }}"
     enabled: "{{ mcpo_enable_unifi }}"
+    constraints:
+      - "mcp<2"
   - package: mcp-proxmox
     version: "{{ mcpo_proxmox_version }}"
     venv: "{{ mcpo_proxmox_venv_dir }}"
