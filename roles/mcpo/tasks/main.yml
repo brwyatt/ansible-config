@@ -45,7 +45,7 @@
   notify: Restart mcpo
 - name: Install enabled MCP servers via pip, one venv per server
   ansible.builtin.pip:
-    name: "{{ item.package if item.version == 'latest' else item.package + '==' + item.version }}"
+    name: "{{ [item.package if item.version == 'latest' else item.package + '==' + item.version] + ([item.constraints] if item.constraints is string else (item.constraints | default([]))) }}"
     state: latest
     extra_args: "--upgrade --force-reinstall"
     virtualenv: "{{ item.venv }}"
