@@ -130,6 +130,8 @@ mcpo_python_servers:
     version: "{{ mcpo_unifi_version }}"
     venv: "{{ mcpo_unifi_venv_dir }}"
     enabled: "{{ mcpo_enable_unifi }}"
+    constraints:
+      - "mcp<2"
   - package: mcp-proxmox
     version: "{{ mcpo_proxmox_version }}"
     venv: "{{ mcpo_proxmox_venv_dir }}"
@@ -137,6 +139,8 @@ mcpo_python_servers:
   - package: mcp-email
     version: "{{ mcpo_email_version }}"
     venv: "{{ mcpo_email_venv_dir }}"
+    constraints:
+      - "mcp<2"
     enabled: "{{ mcpo_enable_email }}"
   - package: mcp-proxy-for-aws
     version: "{{ mcpo_aws_version }}"
