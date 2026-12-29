@@ -33,6 +33,7 @@
   ansible.builtin.pip:
     name: "{{ 'open-webui' if openwebui_version == 'latest' else 'open-webui==' + openwebui_version }}"
     state: "{{ 'latest' if openwebui_version == 'latest' else 'present' }}"
+    extra_args: "--upgrade --force-reinstall"
     virtualenv: "{{ openwebui_venv_dir }}"
     virtualenv_command: "/usr/bin/python3 -m venv"
   notify: Restart Open WebUI

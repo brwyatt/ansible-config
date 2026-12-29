@@ -34,6 +34,7 @@
       - "{{ 'litellm[proxy]' if litellm_version == 'latest' else 'litellm[proxy]==' + litellm_version }}"
       - "{{ 'boto3' if litellm_boto3_version == 'latest' else 'boto3==' + litellm_boto3_version }}"
     state: "{{ 'latest' if (litellm_version == 'latest' or litellm_boto3_version == 'latest') else 'present' }}"
+    extra_args: "--upgrade --force-reinstall"
     virtualenv: "{{ litellm_venv_dir }}"
     virtualenv_command: "/usr/bin/python3 -m venv"
   notify: Restart LiteLLM
