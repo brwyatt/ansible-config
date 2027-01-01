@@ -2,11 +2,6 @@
 cephclient_mounts:
   - user: "kavita"
     fs_name: "Media_EC"
-    remote_path: "/KavitaConfig"
-    mount_path: "/var/lib/kavita"
-    mode: '0750'
-  - user: "kavita"
-    fs_name: "Media_EC"
     remote_path: "/"
     mount_path: "/mnt/media_original"
 
