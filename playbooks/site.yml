@@ -176,4 +176,7 @@
   hosts: kavita
   become: true
   roles:
-    - role: kavita
+    - role: cephclient
+    - role: aws_creds
+    - role: certbot
+    - role: reverseproxy
