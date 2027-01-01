@@ -74,3 +74,7 @@ reverseproxy_sites:
       checks:
         - type: custom
           value: "curl -sS -f -k -o /dev/null https://home.brwyatt.net/healthz"
+  - server_names:
+      - "kavita.home.brwyatt.net"
+      - "kavita.server.home.brwyatt.net"
+    destination: "https://kavita.server.home.brwyatt.net:443"

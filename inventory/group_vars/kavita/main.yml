@@ -27,3 +27,7 @@ proxy_healthcheck:
   checks:
     - type: port
       value: "{{ proxy_port }}"
+
+certbot_certs:
+  - - kavita.home.brwyatt.net
+    - "{{ inventory_hostname }}"
