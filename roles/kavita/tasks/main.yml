@@ -1,0 +1,58 @@
+---
+- name: Add Kavita user to local groups
+  ansible.builtin.user:
+    name: kavita
+    append: true
+    groups:
+      - media
+
+- name: Getent passwd
+  ansible.builtin.getent:
+    database: passwd
+    key: kavita
+
+- name: Getent group
+  ansible.builtin.getent:
+    database: group
+    key: media
+
+- name: Setup Bind mounts
+  ansible.builtin.include_role:
+    name: bindfs
+
+- name: Install Podman
+  ansible.builtin.apt:
+    name: podman
+    state: present
+
+- name: Ensure config directory exists
+  ansible.builtin.file:
+    path: /var/lib/kavita
+    state: directory
+    owner: kavita
+    group: kavita
+    mode: '0755'
+
+- name: Deploy Kavita Container
+  containers.podman.podman_container:
+    name: kavita
+    image: jvmilazz0/kavita:latest
+    state: started
+    user: "{{ getent_passwd.kavita.1 }}:{{ getent_group.media.1 }}"
+    volumes:
+      - /mnt/media:/manga:ro
+      - /var/lib/kavita:/kavita/config:rw
+    ports:
+      - "5000:5000"
+    restart_policy: always
+    generate_systemd:
+      path: /etc/systemd/system/
+      restart_policy: always
+      names: true
+
+- name: Enable and start Kavita service
+  ansible.builtin.systemd:
+    name: container-kavita.service
+    enabled: true
+    state: started
+    daemon_reload: true

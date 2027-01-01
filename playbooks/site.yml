@@ -172,3 +172,8 @@
   become: true
   roles:
     - role: portal
+- name: Kavita Server
+  hosts: kavita
+  become: true
+  roles:
+    - role: kavita

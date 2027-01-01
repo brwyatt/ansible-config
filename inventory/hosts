@@ -101,6 +101,9 @@ ipaloadbalancers:
 radarr:
   hosts:
     radarr.server.home.brwyatt.net:
+kavita:
+  hosts:
+    kavita.server.home.brwyatt.net:
 sonarr:
   hosts:
     sonarr.server.home.brwyatt.net:
@@ -162,6 +165,7 @@ app_proxy:
   children:
     autheliaservers:
     radarr:
+    kavita:
     sonarr:
     prowlarr:
     uptimekuma:
@@ -187,6 +191,7 @@ ceph_clients:
     seedbox:
     pxeservers:
     radarr:
+    kavita:
     sonarr:
     cephiscsi:
     dffmpegcoordinators:
