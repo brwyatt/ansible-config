@@ -21,7 +21,7 @@ proxy_port: 5000
 proxy_sso_enabled: true
 reverseproxy_nginx_after:
   - network-online.target
-  - container-kavita.service
+  - kavita.service
 proxy_healthcheck:
   path: /api/health
   checks:
