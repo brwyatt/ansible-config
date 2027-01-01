@@ -172,11 +172,3 @@
   become: true
   roles:
     - role: portal
-- name: Kavita Server
-  hosts: kavita
-  become: true
-  roles:
-    - role: cephclient
-    - role: aws_creds
-    - role: certbot
-    - role: reverseproxy
