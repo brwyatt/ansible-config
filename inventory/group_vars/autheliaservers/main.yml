@@ -150,6 +150,28 @@ authelia_oidc_clients:
     userinfo_signed_response_alg: 'none'
     token_endpoint_auth_method: 'client_secret_basic'
     consent_mode: 'implicit'
+  kavita:
+    client_name: 'Kavita'
+    client_secret: "{{ authelia_oidc_kavita_hashed_secret }}"
+    public: false
+    authorization_policy: home_policy
+    audience:
+      - 'kavita'
+    require_pkce: true
+    pkce_challenge_method: 'S256'
+    redirect_uris:
+      - 'https://kavita.home.brwyatt.net/api/auth/oidc/authelia/callback'
+      - 'https://kavita.home.brwyatt.net/api/auth/oidc/authelia/redirect'
+    scopes:
+      - openid
+      - groups
+      - email
+      - profile
+    response_types:
+      - 'code'
+    grant_types:
+      - 'authorization_code'
+    userinfo_signed_response_alg: 'none'
 
 authelia_session_redis_host: "valkey.server.home.brwyatt.net"
 authelia_session_redis_password: "{{ valkey_authelia_password }}"
