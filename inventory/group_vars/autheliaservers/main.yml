@@ -183,6 +183,7 @@ authelia_oidc_clients:
     access_token_signed_response_alg: 'none'
     userinfo_signed_response_alg: 'none'
     token_endpoint_auth_method: 'client_secret_post'
+    consent_mode: 'implicit'
 
 authelia_session_redis_host: "valkey.server.home.brwyatt.net"
 authelia_session_redis_password: "{{ valkey_authelia_password }}"
