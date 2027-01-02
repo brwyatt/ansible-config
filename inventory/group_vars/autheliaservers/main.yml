@@ -47,6 +47,13 @@ authelia_oidc_authorization_policies:
         subject: 'group:pve-admins'
       - policy: two_factor
         subject: 'group:pve-users'
+  kavita_policy:
+    default_policy: deny
+    rules:
+      - policy: two_factor
+        subject: 'group:kavita-admins'
+      - policy: two_factor
+        subject: 'group:kavita-users'
 
 authelia_oidc_clients:
   cardgame:
@@ -154,7 +161,7 @@ authelia_oidc_clients:
     client_name: 'Kavita'
     client_secret: "{{ authelia_oidc_kavita_hashed_secret }}"
     public: false
-    authorization_policy: home_policy
+    authorization_policy: kavita_policy
     audience:
       - 'kavita'
     require_pkce: true
