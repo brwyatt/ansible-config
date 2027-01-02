@@ -5,6 +5,11 @@ cephclient_mounts:
     remote_path: "/Media/Books"
     mount_path: "/mnt/books"
     mode: '0775'
+  - user: "kavita"
+    fs_name: "Media_EC"
+    remote_path: "/Media/Comics"
+    mount_path: "/mnt/comics"
+    mode: '0775'
 
 proxy_port: 5000
 proxy_sso_enabled: false
