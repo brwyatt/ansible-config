@@ -47,6 +47,13 @@ authelia_oidc_authorization_policies:
         subject: 'group:pve-admins'
       - policy: two_factor
         subject: 'group:pve-users'
+  kavita_policy:
+    default_policy: deny
+    rules:
+      - policy: two_factor
+        subject: 'group:kavita-admin'
+      - policy: two_factor
+        subject: 'group:kavita-login'
 
 authelia_oidc_clients:
   cardgame:
@@ -149,6 +156,33 @@ authelia_oidc_clients:
     access_token_signed_response_alg: 'none'
     userinfo_signed_response_alg: 'none'
     token_endpoint_auth_method: 'client_secret_basic'
+    consent_mode: 'implicit'
+  kavita:
+    client_name: 'Kavita'
+    client_secret: "{{ authelia_oidc_kavita_hashed_secret }}"
+    public: false
+    authorization_policy: kavita_policy
+    audience:
+      - 'kavita'
+    require_pkce: true
+    pkce_challenge_method: 'S256'
+    redirect_uris:
+      - 'https://kavita.home.brwyatt.net/signin-oidc'
+      - 'https://kavita.server.home.brwyatt.net/signin-oidc'
+    scopes:
+      - openid
+      - groups
+      - email
+      - profile
+      - offline_access
+    response_types:
+      - 'code'
+    grant_types:
+      - 'authorization_code'
+      - 'refresh_token'
+    access_token_signed_response_alg: 'none'
+    userinfo_signed_response_alg: 'none'
+    token_endpoint_auth_method: 'client_secret_post'
     consent_mode: 'implicit'
 
 authelia_session_redis_host: "valkey.server.home.brwyatt.net"

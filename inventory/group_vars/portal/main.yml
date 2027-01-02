@@ -276,6 +276,21 @@ portal_categories:
           path: "/health"
           interval: 15
           json_query: '$.status = "online"'
+      - name: "Kavita"
+        url: "https://kavita.home.brwyatt.net"
+        description: "Comic and ebook server"
+        icon: "book"
+        access:
+          network_classes:
+            - "internal"
+            - "vpn"
+          groups:
+            - "kavita-admin"
+            - "kavita-login"
+        healthcheck:
+          path: "/health"
+          interval: 15
+          json_query: '$.*.status and $count(*[status="OK"]) = $count(*)'
 
   - id: "iot"
     name: "IoT and Home Automation"
