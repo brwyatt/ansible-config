@@ -3,14 +3,7 @@ cephclient_mounts:
   - user: "kavita"
     fs_name: "Media_EC"
     remote_path: "/Media/Books"
-    mount_path: "/mnt/books_original"
-
-bindfs_mounts:
-  - source_path: "/mnt/books_original"
     mount_path: "/mnt/books"
-    map:
-      - "root/kavita"
-      - "@root/@media"
 
 proxy_port: 5000
 proxy_sso_enabled: true
@@ -22,6 +15,8 @@ proxy_healthcheck:
   checks:
     - type: port
       value: "{{ proxy_port }}"
+    - type: service
+      value: "kavita"
 
 certbot_certs:
   - - kavita.home.brwyatt.net
