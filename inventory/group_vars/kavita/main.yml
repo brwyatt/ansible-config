@@ -4,6 +4,7 @@ cephclient_mounts:
     fs_name: "Media_EC"
     remote_path: "/Media/Books"
     mount_path: "/mnt/books"
+    mode: '0775'
 
 proxy_port: 5000
 proxy_sso_enabled: false
