@@ -285,8 +285,8 @@ portal_categories:
             - "internal"
             - "vpn"
           groups:
-            - "kavita-admins"
-            - "kavita-users"
+            - "kavita-admin"
+            - "kavita-login"
         healthcheck:
           path: "/health"
           interval: 15
