@@ -182,17 +182,6 @@ portal_categories:
     name: "Media & Streaming"
     icon: "film"
     services:
-      - name: "Kavita"
-        url: "https://kavita.home.brwyatt.net"
-        description: "Comic and ebook server"
-        icon: "book"
-        access:
-          network_classes:
-            - "internal"
-            - "vpn"
-        healthcheck:
-          path: "/api/health"
-          interval: 15
       - name: "Jellyfin"
         url: "https://jellyfin.home.brwyatt.net"
         description: "Movies, television, music, and streaming media library"
@@ -287,6 +276,21 @@ portal_categories:
           path: "/health"
           interval: 15
           json_query: '$.status = "online"'
+      - name: "Kavita"
+        url: "https://kavita.home.brwyatt.net"
+        description: "Comic and ebook server"
+        icon: "book"
+        access:
+          network_classes:
+            - "internal"
+            - "vpn"
+          groups:
+            - "kavita-admins"
+            - "kavita-users"
+        healthcheck:
+          path: "/health"
+          interval: 15
+          json_query: '$.*.status and $count(*[status="OK"]) = $count(*)'
 
   - id: "iot"
     name: "IoT and Home Automation"

@@ -2,12 +2,12 @@
 cephclient_mounts:
   - user: "kavita"
     fs_name: "Media_EC"
-    remote_path: "/"
-    mount_path: "/mnt/media_original"
+    remote_path: "/Media/Books"
+    mount_path: "/mnt/books_original"
 
 bindfs_mounts:
-  - source_path: "/mnt/media_original/Media"
-    mount_path: "/mnt/media"
+  - source_path: "/mnt/books_original"
+    mount_path: "/mnt/books"
     map:
       - "root/kavita"
       - "@root/@media"
@@ -18,7 +18,7 @@ reverseproxy_nginx_after:
   - network-online.target
   - kavita.service
 proxy_healthcheck:
-  path: /api/health
+  path: /health
   checks:
     - type: port
       value: "{{ proxy_port }}"

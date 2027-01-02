@@ -160,18 +160,22 @@ authelia_oidc_clients:
     require_pkce: true
     pkce_challenge_method: 'S256'
     redirect_uris:
-      - 'https://kavita.home.brwyatt.net/api/auth/oidc/authelia/callback'
-      - 'https://kavita.home.brwyatt.net/api/auth/oidc/authelia/redirect'
+      - 'https://kavita.home.brwyatt.net/signin-oidc'
+      - 'https://kavita.server.home.brwyatt.net/signin-oidc'
     scopes:
       - openid
       - groups
       - email
       - profile
+      - offline_access
     response_types:
       - 'code'
     grant_types:
       - 'authorization_code'
+      - 'refresh_token'
+    access_token_signed_response_alg: 'none'
     userinfo_signed_response_alg: 'none'
+    token_endpoint_auth_method: 'client_secret_post'
 
 authelia_session_redis_host: "valkey.server.home.brwyatt.net"
 authelia_session_redis_password: "{{ valkey_authelia_password }}"
